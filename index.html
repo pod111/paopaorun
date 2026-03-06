@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>气球跑跑跑</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            overflow: hidden;
+            touch-action: none;
+            background: #000;
+        }
+        #game-container {
+            width: 100vw;
+            height: 100vh;
+        }
+        #loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading">游戏加载中...</div>
+    <div id="game-container"></div>
+    <script src="config.js"></script>
+    <script src="physics.js"></script>
+    <script src="scenes/BootScene.js"></script>
+    <script src="scenes/MenuScene.js"></script>
+    <script src="scenes/GameScene.js"></script>
+    <script src="scenes/GameOverScene.js"></script>
+    <script src="game.js"></script>
+    <script>
+        // 检查 Phaser 是否加载成功
+        if (typeof Phaser === 'undefined') {
+            document.getElementById('loading').innerHTML = '加载失败，请刷新页面重试<br>或检查网络连接';
+        } else {
+            document.getElementById('loading').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
